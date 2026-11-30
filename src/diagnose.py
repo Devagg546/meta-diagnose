@@ -25,7 +25,7 @@ HINTS = {
     "imbalance": "one class is rare. Common fixes: class weights, resampling (e.g. SMOTE), or judging the model by recall/F1 instead of accuracy.",
     "missing_values": "many cells are empty. Common fixes: imputation, or dropping columns that are mostly empty.",
     "leakage": "a feature seems to reveal the answer. Check where each column comes from, and remove any that would not exist at prediction time.",
-    "label_noise": "some labels seem wrong. Review the rows the model is most sure are mislabelled.",
+    "label_noise": "the labels are not well explained by the features. Either some labels are wrong, or the problem is simply hard (check the quick-model line above: if it barely beats guessing, suspect difficulty first). Review the rows a model is most sure are mislabelled.",
     "outliers": "extreme values are present. Check for entry errors; consider clipping or robust scaling.",
     "redundancy": "some columns are near-copies of others. Consider dropping duplicates.",
 }
@@ -110,6 +110,7 @@ def main():
     print(f"  strongest feature->target link   {row['max_feature_target_correlation']:.2f}")
     print(f"  strongest link between two features  {row['max_pairwise_correlation']:.2f}")
     print(f"  how much a quick model believes the labels  {row['mean_given_label_prob']:.2f}")
+    print(f"  quick model accuracy     {row['accuracy']:.0%}  (always guessing the common class: {1 - row['minority_class_share']:.0%})")
 
     print(f"\nDetectors ({args.sensitivity}: a detector fires at {threshold:.2f} or higher)")
     for flaw, p in sorted(probs.items(), key=lambda kv: -kv[1]):
