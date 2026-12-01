@@ -93,7 +93,7 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
-python -m src.diagnose data/raw/diabetes.csv --target Outcome
+python -m src.diagnose data/raw/diabetes.csv --target target
 ```
 
 Options: `--sensitivity sensitive|balanced|strict` (default balanced).
